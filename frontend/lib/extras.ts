@@ -215,17 +215,19 @@ export const XRAY_TEXT = {
   },
 };
 
-/* ---------- stats + brands (USOM list, 19 Oct – 6 Nov 2026) ---------- */
+/* ---------- stats + brands (USOM list, 10 – 30 Nov 2026) ----------
+ * Brand counts were checked by hand: plain substring matching also caught
+ * names like "hizliotokirala" (TOKİ) and "isubemlakbank" (Akbank). */
 export const STATS_TEXT = {
   tr: {
     kicker: "Sahadan veri",
     title: "Üç haftada Türkiye'ye atılan kancalar.",
-    source: "Kaynak: USOM zararlı bağlantı listesi, 19 Ekim – 6 Kasım 2026 (yalnızca oltalama kayıtları). Yaş değerleri, 150 alan adlık örneklemde RDAP'ın yanıt verdiği 55 kayıttan.",
+    source: "Kaynak: USOM zararlı bağlantı listesi, 10 – 30 Kasım 2026 (yalnızca oltalama kayıtları). Yaş değerleri, 150 alan adlık örneklemde RDAP'ın yanıt verdiği 59 kayıttan. Marka sayıları elle kontrol edildi.",
     stats: [
-      { value: 2153, suffix: "", label: "oltalama alan adı listeye girdi" },
-      { value: 16, suffix: " gün", label: "yaşı bilinenlerin medyan yaşı" },
-      { value: 74.5, suffix: "", prefix: "%", label: "yaşı bilinenlerin 30 günden genç olanı" },
-      { value: 64.2, suffix: "", prefix: "%", label: "küresel veriyle eğitilmiş modelin yakaladığı" },
+      { value: 2531, suffix: "", label: "oltalama alan adı listeye girdi" },
+      { value: 20, suffix: " gün", label: "yaşı bilinenlerin medyan yaşı" },
+      { value: 64.4, suffix: "", prefix: "%", label: "yaşı bilinenlerin 30 günden genç olanı" },
+      { value: 64.8, suffix: "", prefix: "%", label: "küresel veriyle eğitilmiş modelin yakaladığı" },
     ],
     brandsTitle: "En çok taklit edilenler",
     brandsUnit: "sahte alan adı",
@@ -233,12 +235,12 @@ export const STATS_TEXT = {
   en: {
     kicker: "Field data",
     title: "Three weeks of hooks cast at Turkey.",
-    source: "Source: USOM malicious link list, 19 Oct – 6 Nov 2026 (phishing entries only). Ages come from the 55 of 150 sampled domains that RDAP answered for.",
+    source: "Source: USOM malicious link list, 10 – 30 Nov 2026 (phishing entries only). Ages come from the 59 of 150 sampled domains that RDAP answered for. Brand counts were checked by hand.",
     stats: [
-      { value: 2153, suffix: "", label: "phishing domains added to the list" },
-      { value: 16, suffix: " days", label: "median age, where age was known" },
-      { value: 74.5, suffix: "%", label: "of those were under 30 days old" },
-      { value: 64.2, suffix: "%", label: "caught by a model trained on global data" },
+      { value: 2531, suffix: "", label: "phishing domains added to the list" },
+      { value: 20, suffix: " days", label: "median age, where age was known" },
+      { value: 64.4, suffix: "%", label: "of those were under 30 days old" },
+      { value: 64.8, suffix: "%", label: "caught by a model trained on global data" },
     ],
     brandsTitle: "Most impersonated",
     brandsUnit: "fake domains",
@@ -247,18 +249,19 @@ export const STATS_TEXT = {
 
 /** [name, fake-domain count, badge colour, badge text colour, initial]. Colours echo each brand; no logos are used. */
 export const BRANDS: [string, number, string, string, string][] = [
-  ["sahibinden", 42, "#ffe800", "#1a1a1a", "S"],
-  ["Garanti BBVA", 21, "#00854a", "#ffffff", "G"],
-  ["Yatırım / borsa", 17, "#f2b84b", "#1a1a1a", "₺"],
-  ["PTT", 15, "#ffcc00", "#1a1a1a", "P"],
-  ["Trendyol", 10, "#f27a1a", "#ffffff", "T"],
-  ["e-Devlet", 9, "#e30a17", "#ffffff", "e"],
-  ["Kooperatif market", 9, "#2e8b3a", "#ffffff", "K"],
-  ["MHRS", 9, "#0071bc", "#ffffff", "M"],
-  ["A101", 5, "#00a0e3", "#ffffff", "A"],
-  ["Akbank", 4, "#dc0005", "#ffffff", "A"],
-  ["HGS", 3, "#005ca9", "#ffffff", "H"],
-  ["TOKİ", 3, "#1b3c73", "#ffffff", "T"],
+  ["sahibinden", 27, "#ffe800", "#1a1a1a", "S"],
+  ["Yatırım / borsa", 18, "#f2b84b", "#1a1a1a", "₺"],
+  ["Garanti BBVA", 16, "#00854a", "#ffffff", "G"],
+  ["MHRS", 15, "#0071bc", "#ffffff", "M"],
+  ["PTT", 9, "#ffcc00", "#1a1a1a", "P"],
+  ["A101", 8, "#00a0e3", "#ffffff", "A"],
+  ["Trendyol", 7, "#f27a1a", "#ffffff", "T"],
+  ["Ziraat", 7, "#d8232a", "#ffffff", "Z"],
+  ["Akbank", 6, "#dc0005", "#ffffff", "A"],
+  ["VakıfBank", 4, "#fdb913", "#1a1a1a", "V"],
+  ["Yapı Kredi", 3, "#004b93", "#ffffff", "Y"],
+  ["Instagram", 3, "#c13584", "#ffffff", "I"],
+  ["Kooperatif market", 3, "#2e8b3a", "#ffffff", "K"],
 ];
 
 /* ---------- FAQ ---------- */
