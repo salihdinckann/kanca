@@ -460,6 +460,7 @@ export default function Home() {
         : "ptt-kargo-teslimat.click";
 
   const footerLinks = [
+    OWNER.website && { href: OWNER.website, label: OWNER.website.replace(/^https?:\/\//, "") },
     OWNER.github && { href: OWNER.github, label: "GitHub" },
     OWNER.linkedin && { href: OWNER.linkedin, label: "LinkedIn" },
     OWNER.email && { href: `mailto:${OWNER.email}`, label: OWNER.email },
@@ -845,7 +846,18 @@ export default function Home() {
           </div>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">{t.builtBy}</p>
-            <p className="mt-3 text-paper">{OWNER.name}</p>
+            {OWNER.website ? (
+              <a
+                href={OWNER.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block text-paper underline decoration-transparent underline-offset-4 transition-colors hover:decoration-bobber"
+              >
+                {OWNER.name}
+              </a>
+            ) : (
+              <p className="mt-3 text-paper">{OWNER.name}</p>
+            )}
             <p className="mt-0.5 text-sm text-muted">{t.role}</p>
           </div>
           {footerLinks.length > 0 && (
