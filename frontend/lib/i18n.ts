@@ -71,7 +71,7 @@ export const STRINGS = {
     modelKicker: "Model",
     modelTitle: "Yüksek skor değil, doğru skor.",
     modelSubtitle:
-      "UCI PhiUSIIL veri setindeki 235 bin gerçek link üzerinde eğitildi; daha önce hiç görmediği alan adlarında test edildi.",
+      "UCI PhiUSIIL veri setindeki 235 bin gerçek link üzerinde eğitildi; eğitimde görmediği linklerle test edildi. Phishing linklerinin %66'sını yakalıyor, tehlikeli dediklerinin %94'ü gerçekten phishing.",
     metrics: [
       ["Doğruluk", "%85,2"],
       ["Kesinlik (phishing)", "%93,7"],
@@ -154,13 +154,13 @@ export const STRINGS = {
     howTitle: "Every link goes through four layers.",
     how: [
       ["Surface", "Reputation and threat lists", "The link is first looked up in Google Safe Browsing, USOM's national phishing list of over 110,000 entries and OpenPhish's live feed, then checked against hand-picked trusted domains and the world's 10,000 most visited sites (Tranco list). Open hosting platforms and URL shorteners are deliberately never trusted."],
-      ["Mid-water", "Machine learning", "Unknown domains are scored by a gradient boosting model on 16 features: length, subdomains, digits, entropy, TLD, brand impersonation and subdomain structure. Misspellings, look-alike letters and bait-word variants of about 40 Turkish and global brands are flagged."],
+      ["Mid-water", "Machine learning", "Unknown domains are scored by a gradient boosting model on 19 features such as length, subdomains, digits, entropy, TLD and subdomain structure. Misspellings, look-alike letters and bait-word variants of about 40 Turkish and global brands are flagged."],
       ["Deep water", "Domain age", "The domain's registration date is looked up in RDAP records. Phishing sites usually use domains only a few days old; domains registered for years carry less risk."],
       ["Bottom", "Explainable output", "Path and protocol signals (@ tricks, redirects, missing HTTPS) are scored by rules. Every score comes with its reasons, and without a concrete reason the result is never \"dangerous\". Paste a whole SMS in the Message tab and its links are found and checked one by one."],
     ],
     modelKicker: "Model",
     modelTitle: "Not a high score. An honest one.",
-    modelSubtitle: "Trained on 235k real URLs from the UCI PhiUSIIL dataset and tested on domains it had never seen.",
+    modelSubtitle: "Trained on 235k real URLs from the UCI PhiUSIIL dataset and tested on links it never saw during training. It catches 66% of phishing links, and 94% of the links it flags really are phishing.",
     metrics: [
       ["Accuracy", "85.2%"],
       ["Precision (phishing)", "93.7%"],
