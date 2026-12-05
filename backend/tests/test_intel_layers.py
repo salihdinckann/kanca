@@ -95,3 +95,27 @@ def test_usom_bookmark_waits_for_every_page(monkeypatch):
     pages[2] = [{"url": "c.example", "date": "2026-11-11 10:00"}]
     asyncio.run(f._usom(None))
     assert f.usom_latest == "2026-11-13 10:00" and {"a.example", "b.example", "c.example"} <= set(f.hosts)
+
+
+def test_usom_snapshot_round_trip_and_bookmark(tmp_path):
+    from app import feeds as feeds_mod
+
+    f = feeds_mod.Feeds()
+    f.hosts.update({"a.example": "usom", "b.example": "usom", "o.example": "openphish"})
+    f.usom_latest = "2026-12-05 10:00"
+    path = tmp_path / "snap.txt.gz"
+    f.save_snapshot(path)
+
+    g = feeds_mod.Feeds()
+    assert g.load_snapshot(path) == 2  # only USOM hosts are kept
+    assert g.blocklisted("a.example") == "usom" and g.blocklisted("o.example") is None
+    assert g.usom_latest == "2026-12-05 10:00"  # next fetch only asks for newer entries
+    assert g.status()["usom_snapshot"] == "2026-12-05 10:00"
+
+
+def test_missing_snapshot_is_harmless(tmp_path):
+    from app import feeds as feeds_mod
+
+    f = feeds_mod.Feeds()
+    assert f.load_snapshot(tmp_path / "nope.txt.gz") == 0
+    assert f.usom_latest is None and not f.hosts
