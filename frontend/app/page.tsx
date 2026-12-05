@@ -5,7 +5,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { BrandMarquee, Faq, StatsBand, VerdictFlash } from "@/components/Extras";
 import { HookScene, SceneState } from "@/components/HookScene";
 import { LinkXray } from "@/components/LinkXray";
-import { Logo, LogoMark } from "@/components/Logo";
+import { Logo } from "@/components/Logo";
 import { Quiz } from "@/components/Quiz";
 import { SmsPhone } from "@/components/SmsPhone";
 import { QUIZ_TEXT, SMS_TEXT, STATS_TEXT } from "@/lib/extras";
@@ -840,7 +840,7 @@ export default function Home() {
       <footer className="border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-14 sm:grid-cols-[1fr_auto_auto] sm:gap-16 sm:px-8">
           <div>
-            <LogoMark className="h-8 w-8" />
+            <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-faint">{t.disclaimer}</p>
           </div>
           <div>
