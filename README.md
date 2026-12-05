@@ -102,7 +102,7 @@ Augmenting with product-like random words was also tried: it cut false alarms fu
 ## Tech stack
 
 - **Backend:** Python, FastAPI, scikit-learn, pandas, httpx (async RDAP / Safe Browsing)
-- **Tests:** pytest (30 tests, network lookups faked), GitHub Actions CI
+- **Tests:** pytest (58 tests, network lookups faked), GitHub Actions CI
 - **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS
 - **Deploy:** Render (API) and Vercel (web)
 
