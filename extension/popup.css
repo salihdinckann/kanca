@@ -43,7 +43,7 @@ header {
   font-size: 18px;
   letter-spacing: -0.02em;
 }
-.brand svg { width: 28px; height: 28px; }
+.brand svg { height: 32px; width: auto; display: block; }
 
 .lang { font: 11px var(--mono); color: var(--faint); text-transform: uppercase; }
 .lang button {
