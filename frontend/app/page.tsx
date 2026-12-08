@@ -7,6 +7,7 @@ import { HookScene, SceneState } from "@/components/HookScene";
 import { LinkXray } from "@/components/LinkXray";
 import { Logo } from "@/components/Logo";
 import { Quiz } from "@/components/Quiz";
+import { ScoreSection } from "@/components/ScoreSection";
 import { SmsPhone } from "@/components/SmsPhone";
 import { QUIZ_TEXT, SMS_TEXT, STATS_TEXT } from "@/lib/extras";
 import { Engine, Lang, STRINGS, Verdict } from "@/lib/i18n";
@@ -729,6 +730,9 @@ export default function Home() {
             </ol>
           </div>
         </section>
+
+        {/* ---------- risk score ---------- */}
+        <ScoreSection lang={lang} />
 
         {/* ---------- SMS phone ---------- */}
         <section id="sms" className="relative scroll-mt-16 overflow-hidden border-t border-line">
