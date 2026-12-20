@@ -4,7 +4,7 @@ export type Engine = "reputation" | "ml" | "heuristic" | "safe_browsing" | "thre
 
 export const STRINGS = {
   tr: {
-    nav: { how: "Nasıl çalışır", quiz: "Hangisi sahte?", model: "Model", source: "Kaynak kod", extension: "Chrome'a ekle" },
+    nav: { how: "Nasıl çalışır", quiz: "Hangisi sahte?", model: "Model", blog: "Blog", source: "Kaynak kod", extension: "Chrome'a ekle" },
     extensionHint: "Tarayıcı eklentisi: bir linke sağ tıkla, açmadan tara.",
     badge: "Chrome eklentisi yayında",
     kicker: "Oltalama link analizi",
@@ -30,6 +30,7 @@ export const STRINGS = {
     privacy: "Linkler kaydedilmez.",
     proof: ["235 bin gerçek link ile eğitildi", "%93 kesinlik", "USOM + OpenPhish listeleri", "Marka taklidi tespiti", "Alan adı yaşı + Google Safe Browsing"],
     invalid: "Geçerli bir link gir.",
+    busy: "Kısa sürede çok fazla tarama yaptın. Bir dakika sonra tekrar dene.",
     failed: "Kontrol tamamlanamadı. Sunucu uyanıyor olabilir; birkaç saniye sonra tekrar dene.",
     scene: {
       idle: "yem mi?",
@@ -94,7 +95,7 @@ export const STRINGS = {
     privacyPolicy: "Gizlilik politikası",
   },
   en: {
-    nav: { how: "How it works", quiz: "Spot the fake", model: "Model", source: "Source code", extension: "Add to Chrome" },
+    nav: { how: "How it works", quiz: "Spot the fake", model: "Model", blog: "Blog", source: "Source code", extension: "Add to Chrome" },
     extensionHint: "Browser extension: right-click any link to scan it before opening.",
     badge: "Chrome extension is live",
     kicker: "Phishing link analysis",
@@ -120,6 +121,7 @@ export const STRINGS = {
     privacy: "Links are not stored.",
     proof: ["Trained on 235k real URLs", "93% precision", "USOM + OpenPhish lists", "Brand impersonation checks", "Domain age + Google Safe Browsing"],
     invalid: "Enter a valid link.",
+    busy: "Too many scans in a short time. Try again in a minute.",
     failed: "The check could not be completed. The server may be waking up; try again in a few seconds.",
     scene: {
       idle: "bait?",

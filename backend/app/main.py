@@ -10,7 +10,7 @@ from typing import Literal
 import httpx
 import joblib
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -21,6 +21,7 @@ from .features import (
 from .feeds import enabled as feeds_enabled
 from .feeds import feeds
 from .impersonation import detect as impersonation
+from . import ratelimit
 from .intel import domain_age_days, safe_browsing_enabled, safe_browsing_match
 from .reputation import KNOWN_HOSTS, is_hosting_platform, is_known, is_popular, official_domain
 from .textscan import extract_links
@@ -250,12 +251,14 @@ def health():
 
 
 @app.post("/api/scan/url", response_model=UrlScanResponse)
-async def scan_url(req: UrlScanRequest):
+async def scan_url(req: UrlScanRequest, request: Request):
+    ratelimit.check(request)
     return await analyze(req.url, req.lang)
 
 
 @app.post("/api/scan/text", response_model=TextScanResponse)
-async def scan_text(req: TextScanRequest):
+async def scan_text(req: TextScanRequest, request: Request):
+    ratelimit.check(request, cost=3)  # up to five lookups per message
     links = extract_links(req.text)
     results = await asyncio.gather(*(analyze(link, req.lang) for link in links))
     return TextScanResponse(links=list(results))

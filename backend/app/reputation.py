@@ -14,8 +14,8 @@ KNOWN_DOMAINS = {
     "amazon.com", "netflix.com", "spotify.com", "wikipedia.org", "reddit.com",
     "github.com", "gitlab.com", "stackoverflow.com", "python.org", "pypi.org",
     "npmjs.com", "nodejs.org", "mozilla.org", "cloudflare.com", "paypal.com",
-    "zoom.us", "dropbox.com", "adobe.com", "openai.com", "anthropic.com",
-    "claude.ai", "kaggle.com", "medium.com", "yahoo.com", "bing.com",
+    "zoom.us", "dropbox.com", "adobe.com", "openai.com",
+    "kaggle.com", "medium.com", "yahoo.com", "bing.com",
     "tiktok.com", "twitch.tv", "discord.com", "telegram.org", "booking.com",
     # Türkiye
     "turkiye.gov.tr", "garantibbva.com.tr", "akbank.com", "ziraatbank.com.tr",

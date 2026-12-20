@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 
+import { BlogSection } from "@/components/BlogSection";
 import { BrandMarquee, Faq, StatsBand, VerdictFlash } from "@/components/Extras";
 import { HookScene, SceneState } from "@/components/HookScene";
 import { LinkXray } from "@/components/LinkXray";
@@ -304,7 +305,7 @@ export default function Home() {
   const [pending, setPending] = useState("");
   const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
-  const [error, setError] = useState<"invalid" | "failed" | "noLinks" | null>(null);
+  const [error, setError] = useState<"invalid" | "failed" | "busy" | "noLinks" | null>(null);
   const [result, setResult] = useState<ScanResult | null>(null);
   const [links, setLinks] = useState<ScanResult[] | null>(null);
   const [selected, setSelected] = useState(0);
@@ -360,7 +361,7 @@ export default function Home() {
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) throw new Error(res.status === 429 ? "busy" : `HTTP ${res.status}`);
     return res.json();
   }
 
@@ -379,9 +380,9 @@ export default function Home() {
       setResult(await post<ScanResult>("/api/scan/url", { url: value, lang: scanLang }));
       setMs(Math.round(performance.now() - started));
       setScanId((n) => n + 1);
-    } catch {
+    } catch (e) {
       setResult(null);
-      setError("failed");
+      setError(e instanceof Error && e.message === "busy" ? "busy" : "failed");
     } finally {
       setLoading(false);
     }
@@ -409,9 +410,9 @@ export default function Home() {
       setLinks(data.links);
       setSelected(keep >= 0 && keep < data.links.length ? keep : worstIndex(data.links));
       setScanId((n) => n + 1);
-    } catch {
+    } catch (e) {
       setLinks(null);
-      setError("failed");
+      setError(e instanceof Error && e.message === "busy" ? "busy" : "failed");
     } finally {
       setLoading(false);
     }
@@ -489,6 +490,9 @@ export default function Home() {
             </a>
             <a href="#model" className="hidden text-muted transition-colors hover:text-paper sm:block">
               {t.nav.model}
+            </a>
+            <a href="#blog" className="hidden text-muted transition-colors hover:text-paper md:block">
+              {t.nav.blog}
             </a>
             {/* Browser extensions don't run on phones, so the button only shows from sm up. */}
             <a
@@ -839,6 +843,8 @@ export default function Home() {
         <section id="faq" className="scroll-mt-16 border-t border-line">
           <Faq lang={lang} />
         </section>
+
+        <BlogSection lang={lang} />
       </main>
 
       {/* ---------- footer ---------- */}
