@@ -44,7 +44,7 @@ export const FALLBACK_POSTS: BlogPost[] = [
 
 export const BLOG_TEXT: Record<
   Lang,
-  { kicker: string; title: string; intro: string; all: string; read: string; note: string; adLabel: string; adNew: string; close: string }
+  { kicker: string; title: string; intro: string; all: string; read: string; note: string; adLabel: string; close: string }
 > = {
   tr: {
     kicker: "salihdinckan.com",
@@ -54,7 +54,6 @@ export const BLOG_TEXT: Record<
     read: "Yazıyı oku",
     note: "",
     adLabel: "Blogdan",
-    adNew: "Yeni yazı",
     close: "Kapat",
   },
   en: {
@@ -65,7 +64,6 @@ export const BLOG_TEXT: Record<
     read: "Read the post",
     note: "Posts are in Turkish.",
     adLabel: "From the blog",
-    adNew: "New post",
     close: "Close",
   },
 };

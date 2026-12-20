@@ -303,14 +303,16 @@ body::before {
 }
 .swim-away { animation: swim-away 3.2s cubic-bezier(0.45, 0, 0.55, 1) 0.4s both; }
 
-/* ---------- sources marquee ---------- */
-@keyframes marquee {
+/* ---------- sources strip ---------- */
+@keyframes src-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-.marquee-track { animation: marquee 38s linear infinite; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 12px; }
-  .marquee-track .dup { display: none; }
+.src-track { animation: src-scroll 38s linear infinite; }
+.src-strip:hover .src-track, .src-strip:focus-within .src-track { animation-play-state: paused; }
+/* Phones and reduced motion: a still, wrapped list instead of a moving strip. */
+@media (max-width: 639px), (prefers-reduced-motion: reduce) {
+  .src-strip { mask-image: none !important; padding: 0 1.25rem; }
+  .src-track { animation: none !important; flex-wrap: wrap; width: auto; row-gap: 12px; }
+  .src-track .dup { display: none; }
 }

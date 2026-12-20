@@ -47,11 +47,11 @@ export function StatsBand({ lang }: { lang: Lang }) {
     <div>
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {t.stats.map((s, i) => (
-          <div key={s.label} className="reveal glass rounded-2xl p-6" style={{ transitionDelay: `${i * 0.08}s` }}>
-            <dd className={`font-display text-4xl font-semibold sm:text-5xl ${i === 3 ? "text-sand" : i === 0 ? "text-bobber" : "text-paper"}`}>
+          <div key={s.label} className="reveal glass rounded-2xl px-4 py-6 text-center sm:p-6 sm:text-left" style={{ transitionDelay: `${i * 0.08}s` }}>
+            <dd className={`whitespace-nowrap font-display text-[28px] font-semibold tabular-nums min-[400px]:text-3xl sm:text-5xl ${i === 3 ? "text-sand" : i === 0 ? "text-bobber" : "text-paper"}`}>
               <Counter value={s.value} lang={lang} prefix={"prefix" in s ? (s.prefix as string) : ""} suffix={s.suffix} />
             </dd>
-            <dt className="mt-3 text-sm leading-snug text-muted">{s.label}</dt>
+            <dt className="mt-3 text-sm leading-snug text-muted text-balance">{s.label}</dt>
           </div>
         ))}
       </dl>

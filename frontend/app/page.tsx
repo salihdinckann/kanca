@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 
-import { BlogAd, BlogBanner, BlogSection } from "@/components/BlogSection";
+import { BlogAd, BlogSection } from "@/components/BlogSection";
 import { SourceStrip } from "@/components/SourceStrip";
 import { BrandMarquee, Faq, StatsBand, VerdictFlash } from "@/components/Extras";
 import { HookScene, SceneState } from "@/components/HookScene";
@@ -740,8 +740,6 @@ export default function Home() {
 
         {/* ---------- risk score ---------- */}
         <ScoreSection lang={lang} />
-
-        <BlogBanner lang={lang} />
 
         {/* ---------- SMS phone ---------- */}
         <section id="sms" className="relative scroll-mt-16 overflow-hidden border-t border-line">

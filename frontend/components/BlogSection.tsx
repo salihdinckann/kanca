@@ -1,8 +1,7 @@
 "use client";
 
-// Blog promotion for salihdinckan.com, in three places: an inline banner between
-// sections (BlogBanner), a floating card on desktop (BlogAd) and the "From the blog"
-// section near the bottom (BlogSection). Data: lib/blog.ts.
+// Blog promotion for salihdinckan.com, in two places: a floating card on desktop
+// (BlogAd) and the blog section near the bottom (BlogSection). Data: lib/blog.ts.
 
 import { useEffect, useState } from "react";
 
@@ -37,10 +36,10 @@ function formatDate(iso: string, lang: Lang) {
 }
 
 // The covers have a near-black edge (#0b0d0f), so a letterboxed cover blends in.
-function BlogCover({ post, className = "", contain = false }: { post: BlogPost; className?: string; contain?: boolean }) {
+function BlogCover({ post, className = "" }: { post: BlogPost; className?: string }) {
   const src = coverOf(post.url);
   return (
-    <div className={`relative aspect-[16/9] overflow-hidden ${contain ? "bg-[#0b0d0f]" : "bg-deep"} ${className}`}>
+    <div className={`relative aspect-[16/9] overflow-hidden bg-deep ${className}`}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -49,7 +48,7 @@ function BlogCover({ post, className = "", contain = false }: { post: BlogPost; 
           height={540}
           alt=""
           loading="lazy"
-          className={`absolute inset-0 h-full w-full ${contain ? "object-contain" : "object-cover"} transition-transform duration-500 group-hover:scale-[1.04]`}
+          className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]`}
         />
       ) : (
         <div className="flex h-full items-center justify-center bg-gradient-to-br from-deep to-ink font-display text-2xl font-semibold text-paper/30">
@@ -65,38 +64,6 @@ function Arrow() {
     <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
       →
     </span>
-  );
-}
-
-/** Wide ad-style banner for the newest post, placed between two sections. */
-export function BlogBanner({ lang }: { lang: Lang }) {
-  const s = BLOG_TEXT[lang];
-  const post = useBlogPosts()[0];
-  return (
-    <div id="blog-banner" className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <a
-          href={post.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="reveal glass group grid overflow-hidden rounded-3xl transition-colors hover:border-bobber/40 md:grid-cols-[1.35fr_1fr]"
-        >
-          <BlogCover post={post} className="md:aspect-auto md:h-full" contain />
-          <div className="flex flex-col justify-center p-7 sm:p-8">
-            <p className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
-              <span className="whitespace-nowrap rounded-full bg-bobber px-2 py-0.5 font-semibold tracking-[0.12em] text-ink">{s.adNew}</span>
-              {s.adLabel} · {formatDate(post.date, lang)}
-            </p>
-            <h3 title={post.title} className="mt-4 line-clamp-2 font-display text-xl font-semibold leading-snug text-paper lg:text-2xl">{post.title}</h3>
-            <p className="mt-3 line-clamp-2 text-[15px] leading-relaxed text-muted">{post.summary}</p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-bobber">
-              {s.read}
-              <Arrow />
-            </span>
-          </div>
-        </a>
-      </div>
-    </div>
   );
 }
 
@@ -118,7 +85,7 @@ export function BlogAd({ lang }: { lang: Lang }) {
     const onScroll = () => setScrolled(window.scrollY > 900);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    // Hide while the banner or the blog section is on screen: no need to show the post twice.
+    // Hide while the blog section is on screen: no need to show the post twice.
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -127,10 +94,8 @@ export function BlogAd({ lang }: { lang: Lang }) {
       }
       setAtSection(visible.size > 0);
     });
-    for (const id of ["blog-banner", "blog"]) {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    }
+    const section = document.getElementById("blog");
+    if (section) io.observe(section);
     return () => {
       window.removeEventListener("scroll", onScroll);
       io.disconnect();

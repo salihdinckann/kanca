@@ -41,8 +41,8 @@ export function SourceStrip({ lang }: { lang: Lang }) {
   return (
     <section aria-label={LABEL[lang]} className="relative border-t border-line py-10">
       <p className="mx-auto max-w-6xl px-5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted sm:px-8">{LABEL[lang]}</p>
-      <div className="marquee mt-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-        <div className="marquee-track flex w-max py-2">
+      <div className="src-strip mt-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+        <div className="src-track flex w-max py-2">
           {SOURCES.map((s) => <Tile key={s.name} s={s} lang={lang} />)}
           {SOURCES.map((s) => <Tile key={`${s.name}-2`} s={s} lang={lang} hidden />)}
         </div>
