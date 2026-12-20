@@ -87,7 +87,7 @@ export function BlogBanner({ lang }: { lang: Lang }) {
               <span className="whitespace-nowrap rounded-full bg-bobber px-2 py-0.5 font-semibold tracking-[0.12em] text-ink">{s.adNew}</span>
               {s.adLabel} · {formatDate(post.date, lang)}
             </p>
-            <h3 className="mt-4 font-display text-xl font-semibold leading-snug text-paper lg:text-2xl">{post.title}</h3>
+            <h3 title={post.title} className="mt-4 line-clamp-2 font-display text-xl font-semibold leading-snug text-paper lg:text-2xl">{post.title}</h3>
             <p className="mt-3 line-clamp-2 text-[15px] leading-relaxed text-muted">{post.summary}</p>
             <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-bobber">
               {s.read}
@@ -241,7 +241,7 @@ export function BlogSection({ lang }: { lang: Lang }) {
                   <time dateTime={p.date} className="font-mono text-[11px] uppercase tracking-[0.15em] text-faint">
                     {formatDate(p.date, lang)}
                   </time>
-                  <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-paper">{p.title}</h3>
+                  <h3 title={p.title} className="mt-3 line-clamp-2 font-display text-lg font-semibold leading-snug text-paper">{p.title}</h3>
                   <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{p.summary}</p>
                   <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-bobber">
                     {s.read}
