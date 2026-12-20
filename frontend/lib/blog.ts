@@ -49,7 +49,7 @@ export const BLOG_TEXT: Record<
   tr: {
     kicker: "salihdinckan.com",
     title: "Blog yazıları",
-    intro: "Kendi bilgisayarımda kurup kırdığım, ağda izlediğim deneyler. Her yazıda ne denediğimi, ne çıktığını ve senin için ne anlama geldiğini anlatıyorum.",
+    intro: "Siber güvenlik üzerine kendi bilgisayarımda denediklerimi adım adım, ekran görüntüleriyle anlatıyorum.",
     all: "Tüm yazılar",
     read: "Yazıyı oku",
     note: "",
@@ -60,7 +60,7 @@ export const BLOG_TEXT: Record<
   en: {
     kicker: "salihdinckan.com",
     title: "Blog posts",
-    intro: "Security experiments I set up, break and watch on the wire on my own machine: what I tried, what came out, and what it means for you.",
+    intro: "Step-by-step write-ups, with screenshots, of the security experiments I run on my own machine.",
     all: "All posts",
     read: "Read the post",
     note: "Posts are in Turkish.",
