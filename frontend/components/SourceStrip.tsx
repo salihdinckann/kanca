@@ -11,7 +11,6 @@ const SOURCES: Source[] = [
   { name: "OpenPhish", href: "https://openphish.com", logo: ["/sources/openphish.png", 24], note: { tr: "Canlı oltalama listesi", en: "Live phishing feed" } },
   { name: "Tranco", href: "https://tranco-list.eu", note: { tr: "En popüler 10.000 site", en: "Top 10,000 sites" } },
   { name: "RDAP", href: "https://about.rdap.org", note: { tr: "Alan adı yaşı", en: "Domain age" } },
-  { name: "Chrome Web Store", href: "https://chromewebstore.google.com/detail/laldghnfbojaemahhoabgakiefhmdblm", logo: ["/sources/chrome-web-store.png", 30], note: { tr: "Chrome Web Store'da yayında", en: "Available in the Chrome Web Store" } },
 ];
 
 const LABEL: Record<Lang, string> = { tr: "Kanca şu kaynakların verileriyle çalışır", en: "Kanca works with data from" };
