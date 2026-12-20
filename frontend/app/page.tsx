@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 
 import { BlogAd, BlogBanner, BlogSection } from "@/components/BlogSection";
+import { SourceStrip } from "@/components/SourceStrip";
 import { BrandMarquee, Faq, StatsBand, VerdictFlash } from "@/components/Extras";
 import { HookScene, SceneState } from "@/components/HookScene";
 import { LinkXray } from "@/components/LinkXray";
@@ -701,6 +702,8 @@ export default function Home() {
             <HookScene state={sceneState} host={sceneHost} label={t.scene[sceneState]} tease={lang === "tr" ? "Yemi ısırma!" : "Don't bite!"} />
           </div>
         </section>
+
+        <SourceStrip lang={lang} />
 
         {/* ---------- how it works ---------- */}
         <section id="how" className="relative scroll-mt-16 border-t border-line">

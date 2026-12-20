@@ -302,3 +302,15 @@ body::before {
   100% { transform: translateX(260px) scaleX(-1); opacity: 0; }
 }
 .swim-away { animation: swim-away 3.2s cubic-bezier(0.45, 0, 0.55, 1) 0.4s both; }
+
+/* ---------- sources marquee ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 12px; }
+  .marquee-track .dup { display: none; }
+}
