@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 
-import { BlogSection } from "@/components/BlogSection";
+import { BlogAd, BlogBanner, BlogSection } from "@/components/BlogSection";
 import { BrandMarquee, Faq, StatsBand, VerdictFlash } from "@/components/Extras";
 import { HookScene, SceneState } from "@/components/HookScene";
 import { LinkXray } from "@/components/LinkXray";
@@ -738,6 +738,8 @@ export default function Home() {
         {/* ---------- risk score ---------- */}
         <ScoreSection lang={lang} />
 
+        <BlogBanner lang={lang} />
+
         {/* ---------- SMS phone ---------- */}
         <section id="sms" className="relative scroll-mt-16 overflow-hidden border-t border-line">
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_auto]">
@@ -896,6 +898,8 @@ export default function Home() {
           </p>
         </div>
       </footer>
+
+      <BlogAd lang={lang} />
     </div>
   );
 }

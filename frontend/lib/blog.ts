@@ -9,6 +9,15 @@ export const BLOG_RSS = "https://salihdinckan.com/rss.xml";
 
 export type BlogPost = { title: string; url: string; summary: string; date: string };
 
+// Cover images copied from the blog (public/blog/<slug>.webp, 960x540). A new post
+// without one here gets the plain branded cover in BlogCover.
+const COVERS = new Set(["sifre-kac-saniyede-kirilir", "wireshark-ile-http-ve-https", "fortigate-vm-vmware-kurulumu"]);
+
+export function coverOf(url: string): string | null {
+  const slug = url.replace(/\/+$/, "").split("/").pop() ?? "";
+  return COVERS.has(slug) ? `/blog/${slug}.webp` : null;
+}
+
 export const FALLBACK_POSTS: BlogPost[] = [
   {
     title: "Şifren Kaç Saniyede Kırılır? Kendi Şifrelerimi hashcat ile Ekran Kartımda Denedim",
@@ -33,7 +42,10 @@ export const FALLBACK_POSTS: BlogPost[] = [
   },
 ];
 
-export const BLOG_TEXT: Record<Lang, { kicker: string; title: string; intro: string; all: string; read: string; note: string }> = {
+export const BLOG_TEXT: Record<
+  Lang,
+  { kicker: string; title: string; intro: string; all: string; read: string; note: string; adLabel: string; adNew: string; close: string }
+> = {
   tr: {
     kicker: "Blogdan",
     title: "Güvenlik üzerine yazdıklarım",
@@ -41,6 +53,9 @@ export const BLOG_TEXT: Record<Lang, { kicker: string; title: string; intro: str
     all: "Tüm yazılar",
     read: "Yazıyı oku",
     note: "",
+    adLabel: "Blogdan",
+    adNew: "Yeni yazı",
+    close: "Kapat",
   },
   en: {
     kicker: "From the blog",
@@ -49,6 +64,9 @@ export const BLOG_TEXT: Record<Lang, { kicker: string; title: string; intro: str
     all: "All posts",
     read: "Read the post",
     note: "Posts are in Turkish.",
+    adLabel: "From the blog",
+    adNew: "New post",
+    close: "Close",
   },
 };
 
