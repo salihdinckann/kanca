@@ -1,6 +1,6 @@
 // Texts for the "how the risk score is calculated" section.
 // The numbers mirror backend/app/main.py (analyze, _path_boost, _age_adjustment,
-// IMPERSONATION_BOOST, _verdict); change both together.
+// IMPERSONATION_BOOST, THEME_BOOST, DYNAMIC_DNS_BOOST, _verdict); change both together.
 
 import type { Lang } from "./i18n";
 
@@ -82,10 +82,17 @@ export const SCORE_TEXT: Record<
         ],
         note: "Yalnızca en güçlü taklit türü sayılır.",
       },
+      {
+        title: "Alan adının konusu",
+        rows: [
+          ["+25", "USOM'da sık görülen dolandırıcılık teması: araç kiralama, devlet kurumu, yatırım, sipariş/çiçek, kampanya, başvuru/randevu"],
+          ["+25", "Ücretsiz dinamik DNS ya da tünel servisi (duckdns.org, dpdns.org…)"],
+        ],
+      },
     ],
     ruleTitle: "Güvenlik kuralı",
     ruleBody:
-      "Somut bir neden bulunamazsa ve yalnızca model şüpheleniyorsa skor en fazla 65 olur. Kanca, gösterebileceği bir neden olmadan hiçbir linke \"tehlikeli\" demez.",
+      "Somut bir neden bulunamazsa ve yalnızca model şüpheleniyorsa skor en fazla 65 olur. Kanca, gösterebileceği bir neden olmadan hiçbir linke \"tehlikeli\" demez. Ücretsiz dinamik DNS adresi burada somut bir neden sayılır.",
   },
   en: {
     kicker: "Risk score",
@@ -144,9 +151,16 @@ export const SCORE_TEXT: Record<
         ],
         note: "Only the strongest kind of impersonation counts.",
       },
+      {
+        title: "What the domain is about",
+        rows: [
+          ["+25", "A scam theme common on USOM's list: car rental, state office, investing, orders/flowers, giveaways, applications/appointments"],
+          ["+25", "A free dynamic DNS or tunnel service (duckdns.org, dpdns.org…)"],
+        ],
+      },
     ],
     ruleTitle: "Safety rule",
     ruleBody:
-      "If no concrete reason is found and only the model is suspicious, the score is capped at 65. Kanca never calls a link \"dangerous\" without a reason it can show.",
+      "If no concrete reason is found and only the model is suspicious, the score is capped at 65. Kanca never calls a link \"dangerous\" without a reason it can show. A free dynamic DNS address counts as a concrete reason here.",
   },
 };

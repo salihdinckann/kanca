@@ -23,7 +23,8 @@ from .feeds import feeds
 from .impersonation import detect as impersonation
 from . import ratelimit
 from .intel import domain_age_days, safe_browsing_enabled, safe_browsing_match
-from .reputation import KNOWN_HOSTS, is_hosting_platform, is_known, is_popular, official_domain
+from .reputation import KNOWN_HOSTS, is_dynamic_dns, is_hosting_platform, is_known, is_popular, official_domain
+from .themes import scam_theme
 from .textscan import extract_links
 
 MODEL_PATH = Path(__file__).resolve().parent.parent / "model.joblib"
@@ -138,6 +139,9 @@ def _age_adjustment(days: int | None, lang: str) -> tuple[float, str | None]:
 
 
 # Score added for each kind of brand impersonation (see impersonation.detect).
+THEME_BOOST = 0.25
+DYNAMIC_DNS_BOOST = 0.25
+
 IMPERSONATION_BOOST = {
     "homoglyph": 0.55, "typo": 0.5, "suffix": 0.4, "glued": 0.35, "subdomain": 0.25, "contains": 0.15,
 }
@@ -175,6 +179,15 @@ async def analyze(url: str, lang: str) -> UrlScanResponse:
             domain_age_days=age, safe_browsing=sb_state,
         )
 
+    listed = feeds.blocklisted(host)
+    if listed and not is_known(host, registered) and not popular:
+        # Checked before official suffixes: a hacked .gov or .edu site can still be listed.
+        return UrlScanResponse(
+            url=url, risk_score=98, verdict="dangerous", engine="threat_feed",
+            reasons=[reason(listed, lang)] + explain(feats, lang),
+            domain_age_days=age, safe_browsing=sb_state,
+        )
+
     if trusted or popular:
         if official and not is_known(host, registered):
             key, domain = "official", official
@@ -184,14 +197,6 @@ async def analyze(url: str, lang: str) -> UrlScanResponse:
             url=url, risk_score=2, verdict="safe", engine="reputation",
             reasons=[reason(key, lang, domain=domain)],
             safe_browsing=sb_state,
-        )
-
-    listed = feeds.blocklisted(host)
-    if listed:
-        return UrlScanResponse(
-            url=url, risk_score=98, verdict="dangerous", engine="threat_feed",
-            reasons=[reason(listed, lang)] + explain(feats, lang),
-            domain_age_days=age, safe_browsing=sb_state,
         )
 
     if model is not None:
@@ -215,6 +220,13 @@ async def analyze(url: str, lang: str) -> UrlScanResponse:
     if age_reason and age_delta > 0:
         reasons.insert(0, age_reason)
 
+    theme = scam_theme(registered)
+    if theme and not hosted:
+        prob = min(prob + THEME_BOOST, 1.0)
+        reasons.insert(0, reason(f"theme_{theme}", lang))
+    if is_dynamic_dns(registered):
+        prob = min(prob + DYNAMIC_DNS_BOOST, 1.0)
+
     imp = impersonation(host)
     if imp:
         brand, kind = imp
@@ -228,13 +240,16 @@ async def analyze(url: str, lang: str) -> UrlScanResponse:
 
     if not reasons and score >= 40:
         # Only the model is suspicious and no concrete signal backs it up:
-        # never call it "dangerous" without a reason we can show.
-        score = min(score, 65)
+        # never call it "dangerous" without a reason we can show. A free
+        # dynamic DNS name is such a signal (its reason is added below).
+        if not is_dynamic_dns(registered):
+            score = min(score, 65)
         reasons.append(reason("model", lang))
     if age_reason and age_delta < 0:
         reasons.append(age_reason)
     if hosted:
-        reasons.insert(0, reason("hosting", lang, domain=registered))
+        key = "dyndns" if is_dynamic_dns(registered) else "hosting"
+        reasons.insert(0, reason(key, lang, domain=registered))
 
     return UrlScanResponse(
         url=url, risk_score=score, verdict=_verdict(score), reasons=reasons, engine=engine,

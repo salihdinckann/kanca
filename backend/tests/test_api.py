@@ -66,7 +66,7 @@ def test_safe_browsing_match_overrides_everything(client, intel):
 
 
 def test_brand_new_domain_raises_risk(client, intel):
-    url = "https://kargo-takip-merkezi.com/"
+    url = "https://kargo-merkezi.com/"
     intel["age"] = 3650
     old = scan(client, url)
     intel["age"] = 4

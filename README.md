@@ -20,8 +20,9 @@
 - **Turkey-aware:** detects impersonation of Turkish banks, carriers and e-commerce brands (e.g. fake PTT cargo or Garanti BBVA links)
 - **Paste a whole message:** links are extracted from SMS, WhatsApp or email text and checked one by one
 - **Threat intelligence:** USOM's national phishing list (~110k entries) and OpenPhish, refreshed hourly in memory; Google Safe Browsing; domain age from RDAP ("registered 4 days ago")
-- **Brand impersonation:** typos (`trendyoll`), look-alike letters (`paypa1`), bait words (`garanti-odeme-portali`) and brand-in-subdomain tricks for ~40 Turkish and global brands, each with a named reason
+- **Brand impersonation:** typos (`trendyoll`), look-alike letters (`paypa1`), bait words (`garanti-odeme-portali`) and brand-in-subdomain tricks for 45+ Turkish and global brands, each with a named reason
 - **Browser extension:** scan the open page from the toolbar, or right-click any link → *Scan link with Kanca*
+- **Scam themes from USOM:** the stories that dominate Turkey's phishing list (fake car rentals, fake state offices, fake investments, order and appointment pages) and free dynamic DNS hosts (`duckdns.org`, `dpdns.org`) are scored with their own reasons
 - **Four-layer analysis:** reputation and threat lists → ML model on the hostname → domain age → rule-based path signals
 
 ## How it works
@@ -29,13 +30,14 @@
 ```
 Message ──► link extraction ──► URL(s)
 URL ──► Google Safe Browsing ──listed──► dangerous
-    ──► Reputation (allowlist + Tranco top 10k) ──known──► safe
     ──► USOM / OpenPhish blocklists ──listed──► dangerous
+    ──► Reputation (allowlist + Tranco top 10k) ──known──► safe
             │ unknown
             ▼
      Hostname features ──► Gradient boosting model ──► P(phishing)
             +  domain age (RDAP): < 30 days ↑, > 2 years ↓
             +  brand impersonation (typo, look-alike letters, bait words)
+            +  Turkish scam themes, free dynamic DNS hosts
             +  path / scheme rules (@, //, brand in path, no HTTPS)
             ▼
      risk score + reasons   (no concrete reason → capped at "suspicious")
@@ -44,9 +46,10 @@ URL ──► Google Safe Browsing ──listed──► dangerous
 | Layer | What it does |
 |---|---|
 | Threat list | Google Safe Browsing v4 lookup (optional, enabled with `SAFE_BROWSING_API_KEY`). |
-| Blocklists | USOM's phishing list (Turkey's national CERT, ~110k entries) and the OpenPhish feed, loaded into memory in the background and refreshed hourly. Checked after the reputation layer, so one bad page on a big platform doesn't flag the whole site. |
-| Impersonation | Look-alike domains for ~40 brands people in Turkey trust: misspellings (edit distance), look-alike characters and punycode, brand names glued to bait words (`odeme`, `giris`, `randevu`) or placed in a subdomain. |
-| Reputation | Hand-picked global and Turkish domains plus the [Tranco](https://tranco-list.eu/) top 10k, with multi-part suffix handling (`.com.tr`, `.co.uk`). Hosting platforms, file storage and URL shorteners are removed, since phishing kits live there too. |
+| Blocklists | USOM's phishing list (Turkey's national CERT, ~110k entries) and the OpenPhish feed, loaded into memory in the background and refreshed hourly. Hand-picked and Tranco-popular sites still win, so one bad page on a big platform doesn't flag the whole site; official suffixes (`.gov.tr`, `.edu`) don't, since a hacked one can be listed. |
+| Impersonation | Look-alike domains for 45+ brands people in Turkey trust: misspellings (edit distance), look-alike characters and punycode, brand names glued to bait words (`odeme`, `giris`, `randevu`) or placed in a subdomain. |
+| Scam themes | Words that dominate USOM's list and almost never appear in legitimate domains (`kirala`, `filo`, `maliye`, `uyap`, `menkul`, `cicek`, `randevu`, `basvuru`…), plus ~45 free dynamic DNS and tunnel services. On the last three weeks of USOM domains this lifted the share flagged by the model and rules alone from 64.8% to 73.6%, with false alarms on 5,849 legitimate domains moving from 3.57% to 3.61%. |
+| Reputation | Hand-picked global and Turkish domains plus the [Tranco](https://tranco-list.eu/) top 10k, with multi-part suffix handling (`.com.tr`, `.co.uk`, resold ones like `.com.se`) and official suffixes abroad (`.gov.in`, `.ac.jp`, `.bank`). Hosting platforms, dynamic DNS services, file storage and URL shorteners are removed, since phishing kits live there too. |
 | ML model | `HistGradientBoostingClassifier` on 19 lexical hostname features: length, digits, subdomain structure, entropy, suspicious TLD, brand-in-subdomain, punycode, and more. |
 | Domain age | Registration date from RDAP, cached for a day. Brand-new domains raise the score; long-established ones lower it. |
 | Rules | Signals outside the hostname that the model never sees, such as `@` tricks, embedded redirects and phishing keywords in the path. |
@@ -177,6 +180,7 @@ POST /api/scan/text
 - [x] Chrome extension
 - [x] USOM and OpenPhish blocklists
 - [x] Turkish brand impersonation detection
+- [x] Turkish scam themes and dynamic DNS hosts
 - [ ] SSL certificate checks (crt.sh was tried; its data lagged too far behind to catch new phishing domains)
 - [ ] LLM-generated explanations for SMS and email text
 

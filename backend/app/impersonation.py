@@ -23,6 +23,12 @@ BRANDS: dict[str, set[str]] = {
     "enpara": {"enpara.com"},
     "papara": {"papara.com"},
     "sahibinden": {"sahibinden.com"},
+    "kahvedunyasi": {"kahvedunyasi.com"},
+    "beymen": {"beymen.com"},
+    "cepteteb": {"cepteteb.com.tr", "teb.com.tr"},
+    "letgo": {"letgo.com"},
+    "dolap": {"dolap.com"},
+    "getir": {"getir.com"},
     "trendyol": {"trendyol.com"},
     "hepsiburada": {"hepsiburada.com"},
     "yemeksepeti": {"yemeksepeti.com"},
@@ -49,6 +55,10 @@ BRANDS: dict[str, set[str]] = {
     "a101": {"a101.com.tr"},
     "toki": {"toki.gov.tr"},
     "sgk": {"sgk.gov.tr"},
+    "teb": {"teb.com.tr", "cepteteb.com.tr"},
+    "gib": {"gib.gov.tr"},
+    "egm": {"egm.gov.tr"},
+    "uyap": {"uyap.gov.tr"},
 }
 SHORT = {b for b in BRANDS if len(b) <= 4}
 
@@ -60,7 +70,7 @@ BAIT = (
 )
 
 # Ordinary words that are also brand names; never flagged just for containing them.
-GENERIC = {"apple", "pegasus"}
+GENERIC = {"apple", "pegasus", "getir", "dolap"}
 # Global brands own countless domains (apple.news, netflix.net, microsoft365.com),
 # so for them only clear tricks count: look-alike letters, typos and bait words.
 GLOBAL = {"paypal", "instagram", "whatsapp", "netflix", "microsoft", "apple", "vodafone"}

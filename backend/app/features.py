@@ -35,7 +35,11 @@ SHORTENERS = {
 # Second-level public suffixes, so "garantibbva.com.tr" is one registered domain.
 MULTI_PART_SUFFIXES = {
     "com.tr", "net.tr", "org.tr", "edu.tr", "gov.tr", "bel.tr", "k12.tr", "gen.tr",
+    "biz.tr", "info.tr", "web.tr", "tv.tr", "name.tr", "av.tr", "dr.tr",
     "co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "co.jp", "com.br", "co.in", "com.cn",
+    # Sold like ordinary domains, but under someone else's name (CentralNic and similar):
+    # without these, "x.com.se" would inherit the reputation of com.se.
+    "com.se", "us.com", "eu.com", "uk.com", "it.com", "eu.cc", "us.kg", "web.id", "my.id", "biz.id",
 }
 
 FEATURE_NAMES = [
@@ -226,6 +230,20 @@ REASONS = {
                  "{domain} uses an extension only official institutions can register; scammers cannot obtain one."),
     "hosting": ("{domain} ücretsiz bir barındırma platformu; herkes bu platformda site açabilir. Sitenin sahibinden emin ol.",
                 "{domain} is a free hosting platform where anyone can publish a site. Make sure you trust the owner."),
+    "dyndns": ("{domain} ücretsiz bir dinamik DNS/tünel servisi; herkes dakikalar içinde bunun altında adres alabilir. Gerçek kurumlar bu tür adresler kullanmaz.",
+               "{domain} is a free dynamic DNS or tunnel service; anyone can get an address under it in minutes. Real institutions don't use these."),
+    "theme_state": ("Alan adı bir devlet kurumunu çağrıştırıyor (maliye, UYAP, e-Devlet gibi) ama resmi .gov.tr adresi değil.",
+                    "The domain evokes a Turkish state office (tax, courts, e-Devlet) but is not an official .gov.tr address."),
+    "theme_rental": ("Alan adı araç kiralama / filo temalı; sahte kiralık araç ilanları USOM listesinde en sık görülen dolandırıcılıklardan.",
+                     "The domain is about car rental or fleets; fake car-rental ads are among the most common scams on USOM's list."),
+    "theme_investment": ("Alan adı yatırım / borsa / kripto temalı; yüksek kazanç vaat eden sahte yatırım siteleri yaygın.",
+                         "The domain is about investing, stocks or crypto; fake high-return investment sites are common."),
+    "theme_order": ("Alan adı sipariş / teslimat / çiçek temalı; sahte sipariş ve ödeme sayfalarında sık kullanılıyor.",
+                    "The domain is about orders, delivery or flowers, a common theme of fake order and payment pages."),
+    "theme_giveaway": ("Alan adında kampanya, indirim, hediye veya çekiliş gibi yem kelimeler var.",
+                       "The domain contains bait words like campaign, discount, gift or giveaway."),
+    "theme_form": ("Alan adı başvuru / randevu / takip temalı; kişisel bilgi toplayan sahte formlarda sık görülüyor.",
+                   "The domain is about applications, appointments or tracking, typical of fake forms that collect personal data."),
     "model": ("Makine öğrenmesi modeli alan adının yapısını (uzunluk, alt alan adları, karakterler) olağan dışı buldu.",
               "The machine learning model found the domain's structure (length, subdomains, characters) unusual."),
     "popular": ("{domain}, dünyanın en çok ziyaret edilen 10.000 sitesi arasında (Tranco listesi).",
