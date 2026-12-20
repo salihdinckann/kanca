@@ -313,6 +313,7 @@ body::before {
 /* Phones and reduced motion: a still, wrapped list instead of a moving strip. */
 @media (max-width: 639px), (prefers-reduced-motion: reduce) {
   .src-strip { mask-image: none !important; padding: 0 1.25rem; }
-  .src-track { animation: none !important; flex-wrap: wrap; width: auto; row-gap: 12px; }
+  .src-track { animation: none !important; flex-wrap: wrap; width: auto; row-gap: 12px; justify-content: center; }
+  .src-track > a { margin-inline: 0.5rem; }
   .src-track .dup { display: none; }
 }
