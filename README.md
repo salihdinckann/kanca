@@ -184,4 +184,4 @@ POST /api/scan/text
 
 **Salih Dinçkan**, Computer Engineering student
 
-[GitHub](https://github.com/salihdinckann) · [LinkedIn](https://www.linkedin.com/in/salih-dinckan/) · salih.dinckan@std.hku.edu.tr
+[GitHub](https://github.com/salihdinckann) · [LinkedIn](https://www.linkedin.com/in/salih-dinckan/) · contact@salihdinckan.com

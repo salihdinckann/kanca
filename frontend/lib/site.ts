@@ -4,7 +4,7 @@ export const OWNER = {
   website: "https://salihdinckan.com",
   github: "https://github.com/salihdinckann",
   linkedin: "https://www.linkedin.com/in/salih-dinckan/",
-  email: "salih.dinckan@std.hku.edu.tr",
+  email: "contact@salihdinckan.com",
 };
 
 export const REPO_URL = "https://github.com/salihdinckann/kanca";

@@ -47,9 +47,9 @@ export const BLOG_TEXT: Record<
   { kicker: string; title: string; intro: string; all: string; read: string; note: string; adLabel: string; adNew: string; close: string }
 > = {
   tr: {
-    kicker: "Blogdan",
-    title: "Güvenlik üzerine yazdıklarım",
-    intro: "Kanca'yı yaparken öğrendiklerimi ve kendi bilgisayarımda denediğim güvenlik deneylerini blogumda yazıyorum.",
+    kicker: "Blog",
+    title: "Laboratuvardan notlar.",
+    intro: "Kendi bilgisayarımda kurup kırdığım, ağda izlediğim deneyler. Her yazıda ne denediğimi, ne çıktığını ve senin için ne anlama geldiğini anlatıyorum.",
     all: "Tüm yazılar",
     read: "Yazıyı oku",
     note: "",
@@ -58,9 +58,9 @@ export const BLOG_TEXT: Record<
     close: "Kapat",
   },
   en: {
-    kicker: "From the blog",
-    title: "What I write about security",
-    intro: "On my blog I write about what I learn building Kanca and the security experiments I run on my own machine.",
+    kicker: "Blog",
+    title: "Notes from the lab.",
+    intro: "Security experiments I set up, break and watch on the wire on my own machine: what I tried, what came out, and what it means for you.",
     all: "All posts",
     read: "Read the post",
     note: "Posts are in Turkish.",
