@@ -686,7 +686,7 @@ export default function Home() {
             {shown && <ResultCard key={`${scanId}-${selected}`} result={shown} ms={ms} lang={lang} />}
 
             {/* On phones the feature list sits below the result so the scan box stays on the first screen. */}
-            <ul className="mt-8 flex flex-wrap gap-1.5 sm:hidden font-mono text-[11px] text-muted">
+            <ul className="mt-8 flex flex-wrap justify-center gap-1.5 sm:hidden font-mono text-[11px] text-muted">
               {[...t.proof, t.privacy].map((p) => (
                 <li key={p} className="flex items-center gap-2 rounded-lg border border-line bg-deep/40 px-2.5 py-1.5">
                   <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0 text-sea" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
