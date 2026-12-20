@@ -47,8 +47,8 @@ export const BLOG_TEXT: Record<
   { kicker: string; title: string; intro: string; all: string; read: string; note: string; adLabel: string; adNew: string; close: string }
 > = {
   tr: {
-    kicker: "Blog",
-    title: "Laboratuvardan notlar.",
+    kicker: "salihdinckan.com",
+    title: "Blog yazıları",
     intro: "Kendi bilgisayarımda kurup kırdığım, ağda izlediğim deneyler. Her yazıda ne denediğimi, ne çıktığını ve senin için ne anlama geldiğini anlatıyorum.",
     all: "Tüm yazılar",
     read: "Yazıyı oku",
@@ -58,8 +58,8 @@ export const BLOG_TEXT: Record<
     close: "Kapat",
   },
   en: {
-    kicker: "Blog",
-    title: "Notes from the lab.",
+    kicker: "salihdinckan.com",
+    title: "Blog posts",
     intro: "Security experiments I set up, break and watch on the wire on my own machine: what I tried, what came out, and what it means for you.",
     all: "All posts",
     read: "Read the post",

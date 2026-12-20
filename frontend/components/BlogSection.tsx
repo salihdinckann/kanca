@@ -206,7 +206,8 @@ export function BlogSection({ lang }: { lang: Lang }) {
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
         <div className="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+            {/* The kicker is a domain name: uppercase it by English rules (I, not İ). */}
+            <p lang="en" className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
               <span className="h-px w-6 bg-bobber" />
               {s.kicker}
             </p>
